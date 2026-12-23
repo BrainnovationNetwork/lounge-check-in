@@ -64,9 +64,9 @@ h1,h2,.sf{font-family:NR,Georgia,serif;font-weight:300;letter-spacing:-.022em;fo
 #v .o{grid-template-columns:1fr;margin-top:clamp(34px,6.4vh,70px);gap:clamp(10px,2vh,20px)}#v .o b{font-size:clamp(33px,3.7vw,54px)}
 #v .re{color:#D5E0EE;font-size:19px;margin-top:20px;min-height:60px;max-width:26em;opacity:0;transform:translateY(8px);transition:.6s var(--out)}#v .re.on{opacity:1;transform:none}
 /* health */
-#h .q{width:100%;padding-right:var(--pad);padding-top:calc(clamp(80px,11.5vh,128px) + var(--st))}#h h1+p{color:#D5E0EE;margin-top:12px;font-size:19px;max-width:38em}
-.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(22px,3.4vw,52px);margin-top:clamp(18px,3.4vh,38px)}
-.hl button{display:flex;align-items:center;gap:16px;width:100%;min-height:clamp(46px,6.5vh,58px);padding:7px 0;font-size:clamp(17px,1.5vw,19px);line-height:1.3;color:#E3EBF5;transition:color .25s}
+#h .q{width:100%;padding-right:var(--pad);padding-top:calc(clamp(64px,9vh,128px) + var(--st))}#h h1+p{color:#D5E0EE;margin-top:12px;font-size:19px;max-width:38em}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(22px,3.4vw,52px);margin-top:clamp(12px,2.2vh,34px)}
+.hl button{display:flex;align-items:center;gap:16px;width:100%;min-height:clamp(42px,5.3vh,56px);padding:2px 0;font-size:clamp(16px,1.42vw,19px);line-height:1.2;color:#E3EBF5;transition:color .25s}
 .hl button:before{content:"";flex:none;width:8px;height:8px;margin:0 9px;border-radius:9px;background:#6F8DB6;transition:width .45s var(--out),margin .45s var(--out),background .2s}
 .hl button[aria-pressed=true]{color:#fff;font-weight:700}.hl button[aria-pressed=true]:before{width:26px;margin:0;background:var(--gold)}
 .live{position:absolute;left:var(--pad);bottom:calc(44px + var(--sb));width:54%;font-size:18px;color:#D5E0EE;opacity:0;transition:opacity .4s}.live.on{opacity:1}
@@ -103,7 +103,7 @@ h1,h2,.sf{font-family:NR,Georgia,serif;font-weight:300;letter-spacing:-.022em;fo
  .pad{grid-template-columns:repeat(3,clamp(88px,15vw,130px));grid-auto-rows:clamp(54px,8vh,92px)}.pad button{font-size:clamp(36px,6vw,56px)}
  #v .ph{left:0;width:100%;height:36%;bottom:auto;clip-path:inset(0 0 100% 0)}#v .ph img{object-position:50% 62%}#v .q{top:36%;width:100%;padding-top:clamp(24px,4vh,54px)}#v .o{margin-top:clamp(16px,3vh,40px)}#v h1,#h h1{font-size:clamp(34px,6.6vw,62px)}#v .o b{font-size:clamp(28px,5.2vw,50px)}
  #back.ov{top:auto;bottom:calc(26px + var(--sb))}
- .hl{grid-template-columns:repeat(2,minmax(0,1fr))}#h .q{overflow:hidden}.sc{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+ .hl{grid-template-columns:repeat(2,minmax(0,1fr))}.hl button{min-height:clamp(42px,4vh,56px);font-size:17px}#h .q{overflow:hidden}.sc{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
  #h .q{bottom:calc(clamp(128px,18vh,230px) + var(--sb))}.live{bottom:calc(34px + var(--sb));width:52%;font-size:17px}
  .hd{flex-direction:column;gap:14px}.hd .bt{flex-direction:row;align-items:center;gap:8px 20px}
  #p{overflow-y:auto;-webkit-overflow-scrolling:touch;user-select:none}.g{display:block;flex:none}
@@ -164,22 +164,28 @@ var VIB=["shift","serene","chaise","woojer","dopa"],LIGHTS=["neuronic","axion","
 var HEALTH=[
  {id:"preg",t:"Pregnant, or might be",g:0,x:VIB.concat(LIGHTS,["sych","dividat"]),w:"pregnancy"},
  {id:"imp",t:"Pacemaker, insulin pump or other device",g:0,x:VIB.concat(LIGHTS,["sych","dividat"]),w:"your implanted or attached device"},
- {id:"metal",t:"Metal in the head or neck",g:0,x:["neuronic","axion","vielight","sych","shift"],w:"metal in the head or neck"},
+ {id:"metal",t:"Metal in the head or neck",g:0,x:["neuronic","axion","vielight","sych","shift","woojer"],w:"metal in the head or neck"},
+ {id:"joint",t:"Stent, shunt, mesh, plates or a replaced joint",g:0,x:["shift","woojer","dopa","sych"],w:"your implant"},
  {id:"epi",t:"Epilepsy or a past seizure",g:0,x:LIGHTS.concat(["sych","shift","woojer","dopa","vital","dividat"]),w:"your seizure history",lim:1},
- {id:"fam",t:"Epilepsy in the family",g:0,x:["sych"],w:"epilepsy in the family"},
  {id:"heart",t:"Heart condition",g:0,x:VIB.concat(["axion","dividat","sych"]),w:"your heart condition"},
  {id:"clot",t:"Blood clot, or takes blood thinners",g:0,x:VIB.concat(["axion","dividat","sych"]),w:"clot or bleeding risk"},
+ {id:"str",t:"Stroke, brain bleed, aneurysm or bleeding disorder",g:0,x:VIB.concat(LIGHTS,["sych","dividat"]),w:"your stroke or bleeding history"},
  {id:"thy",t:"Overactive thyroid",g:0,x:["neuronic","cera","axion","sych"],w:"your thyroid"},
  {id:"mig",t:"Migraine or vertigo",g:0,x:["shift","axion","woojer","dopa","dividat","sych"],w:"migraine or vertigo",lim:1},
  {id:"eye",t:"Retinal tear or recent eye surgery",g:1,x:VIB.concat(["sych"]),w:"your eyes"},
+ {id:"flo",t:"Floaters or past eye surgery",g:1,x:["shift"],w:"your eye history"},
  {id:"disc",t:"Slipped disc or spine injury",g:1,x:VIB.concat(["dividat","sych"]),w:"your back"},
- {id:"surg",t:"Surgery or a fracture, past 3 months",g:1,x:VIB.concat(["dividat","sych"]),w:"your recent surgery or fracture"},
- {id:"canc",t:"In treatment for cancer",g:1,x:VIB.concat(LIGHTS,["sych","dividat"]),w:"your cancer treatment"},
+ {id:"surg",t:"Fragile bones, or surgery or a fracture in the past 3 months",g:1,x:VIB.concat(["dividat","sych"]),w:"your bones or recent surgery"},
+ {id:"canc",t:"Cancer now, or a brain tumour",g:1,x:VIB.concat(LIGHTS,["sych","dividat"]),w:"cancer or a brain tumour"},
  {id:"med",t:"Medication that makes skin light-sensitive",g:1,x:LIGHTS.concat(["sych"]),w:"your medication"},
- {id:"conc",t:"Concussion or a knock to the head",g:1,all:1,w:"a recent head injury"},
+ {id:"skin",t:"Broken or irritated skin on the head",g:1,x:LIGHTS.concat(["sych"]),w:"the skin on your head"},
+ {id:"hive",t:"Hives from vibration",g:1,x:VIB,w:"hives from vibration"},
+ {id:"slp",t:"Trouble sleeping lately",g:1,x:[],w:"your sleep",lim:1},
+ {id:"conc",t:"Concussion or knock to the head",g:1,all:1,w:"a recent head injury"},
  {id:"now",t:"Headache, dizzy or nauseous right now",g:2,all:1,w:"how you\u2019re feeling right now"},
  {id:"ill",t:"Fever, a cold, or vaccinated today",g:2,x:VIB.concat(["dividat","sych"]),w:"being under the weather"},
- {id:"wt",t:"Over 265 lb (120 kg)",g:2,x:["woojer","shift"],w:"the weight limits on the equipment"}
+ {id:"wt",t:"Over 265 lb (120 kg)",g:2,x:["woojer","shift"],w:"the weight limits on the equipment"},
+ {id:"wt2",t:"Over 330 lb (150 kg)",g:2,x:VIB,w:"the weight limits on the equipment"}
 ];
 var STATE={revved:"revved up",scattered:"scattered",tired:"tired",flat:"flat",sore:"sore",steady:"steady"};
 var GOAL={calm:"calm",sharp:"sharp",energised:"energized",recovered:"recovered",sleepy:"ready for sleep"};
@@ -189,67 +195,82 @@ var P={
  nP:"neuronic:Peace:9",nF:"neuronic:Focus:6",nG:"neuronic:Glow:10",nB:"neuronic:Balance:3",
  ax:"axion:Coach-set program:10",ax2:"axion:Coach-set program:20"
 };
-function calmPair(m,p){p=p||"Relaxation "+m;return [P.nP+"+chaise:"+p+":"+m,P.nP+"+serene:"+p+":"+m,"vital:Relax:"+(m>20?20:m)+"+serene:"+p+":"+m,"vital:Relax:"+(m>20?20:m)+"+chaise:"+p+":"+m,"serene:"+p+":"+m,"chaise:"+p+":"+m]}
-var SHORT=["shift:Day At The Beach:10","cera:Balance:10@d","cera:Meditate:10",P.nP,"vital:Relax:10"];
-var DOPAF=[P.nF+"+dopa:Standard session:10@d","axion:Coach-set program:10+dopa:Standard session:10@d","dopa:Standard session:10","shift:NeuroBoost:9@r","shift:Quick Reset:4",P.nF+"@d","cera:Focus:10@d","vital:Optimize:10"];
-var DIV=function(m){return ["dividat:Simple, Targets and Flexi:"+m]};
+var VM="Relax";function calmPair(m,p){p=p||"Relaxation "+m;return [P.nP+"+chaise:"+p+":"+m,P.nP+"+serene:"+p+":"+m,"vital:"+VM+":"+(m>20?20:m)+"+serene:"+p+":"+m,"vital:"+VM+":"+(m>20?20:m)+"+chaise:"+p+":"+m,"serene:"+p+":"+m,"chaise:"+p+":"+m]}
+var DOPAF=[P.nF+"+dopa:Standard session:10@d","axion:Coach-set program:10+dopa:Standard session:10@d","dopa:Standard session:10","shift:NeuroBoost:9@r","shift:Quick Reset:4",P.nF+"@d","cera:Focus:10@d","vital:Focus:10"];
 /* Each slot is a list of options, best first. "~" means same seat, so no changeover. */
 function slots(g,t,c){
+ VM=g==="sleepy"?"Sleep":"Relax";
+ var SHORT=(g==="sleepy"?["shift:Bedtime:7@r"]:["shift:Day At The Beach:10@r","cera:Balance:10"]).concat(["cera:Meditate:10",P.nP,"vital:"+VM+":10"]);
+ var DIV=function(m){return ["dividat:"+(g==="energised"?"Rocket and Simple":c.first?"Birds, Simple and Targets":"Simple, Targets and Flexi")+":"+m]};
+ var AX=["axion:Coach-set program:10+dopa:Standard session:10@d"];
  var F=c.first,rev=c.now==="revved"||c.now==="scattered";
  var V=function(p,m){return ["~","vital:"+p+":"+m]},sore=c.now==="sore"&&!F,flat=c.now==="flat"&&!F,scat=c.now==="scattered"&&!F;
  var CP=function(m,rec){return (sore?calmPair(rec,"Recovery "+rec):[]).concat(calmPair(m),SHORT)};
  var OPEN=(flat?[P.nF+"+serene:Activation 12:12@d"]:[]).concat(DOPAF);
  if(g==="calm"){
   if(t===15)return F?[calmPair(10).concat(SHORT)]:[calmPair(10).concat(SHORT),V("Relax",5)];
-  if(t===30)return F?[calmPair(25).concat(SHORT)]:rev?[["shift:Day At The Beach:10","dopa:Standard session:10"],calmPair(10).concat(SHORT),V("Meditate",5)]:[CP(20,22),V("Meditate",sore?5:10)];
-  if(t===45)return F?[rev?["shift:This is Shiftwave:10","dopa:Standard session:10"]:["dopa:Standard session:10","shift:This is Shiftwave:10"],calmPair(25).concat(SHORT)]:[rev?["shift:Day At The Beach:10","dopa:Standard session:10"]:["dopa:Standard session:10","shift:Day At The Beach:10"],CP(20,22),V("Meditate",10)];
-  return F?[["shift:This is Shiftwave:10"],["dopa:Standard session:10"],calmPair(25).concat(SHORT)]:[rev?["shift:Day At The Beach:10","dopa:Standard session:10"]:["dopa:Standard session:10","shift:Day At The Beach:10"],CP(39,41)];
+  if(t===30)return F?[calmPair(25).concat(SHORT)]:rev?[["shift:Day At The Beach:10","dopa:Standard session:10"],calmPair(10).concat(SHORT),V("Relax",5)]:[calmPair(20).concat(SHORT),V(rev?"Relax":"Meditate",10)];
+  if(t===45)return F?[rev?["shift:This is Shiftwave:10","dopa:Standard session:10"]:["dopa:Standard session:10","shift:This is Shiftwave:10"],calmPair(25).concat(SHORT)]:[rev?["shift:Day At The Beach:10","dopa:Standard session:10"]:["dopa:Standard session:10","shift:Day At The Beach:10"],calmPair(20).concat(SHORT),V(rev?"Relax":"Meditate",10)];
+  return F?[["shift:This is Shiftwave:10"],["dopa:Standard session:10"],calmPair(25).concat(SHORT)]:[rev?["shift:Day At The Beach:10","dopa:Standard session:10"]:["dopa:Standard session:10","shift:Day At The Beach:10"],calmPair(39).concat(SHORT)];
  }
  if(g==="sleepy"){
-  if(t===15)return F?[calmPair(10,"Power Nap").concat(SHORT)]:[calmPair(10,"Power Nap").concat(SHORT),V("Sleep",5)];
+  if(t===15)return F?[calmPair(10).concat(SHORT)]:[calmPair(10).concat(SHORT),V("Sleep",5)];
   if(t===30)return F?[calmPair(25).concat(SHORT)]:[calmPair(25).concat(SHORT),V("Sleep",5)];
   if(t===45)return F?[["shift:This is Shiftwave:10"],calmPair(25).concat(SHORT)]:[["shift:Bedtime:7"],calmPair(25).concat(SHORT),V("Sleep",10)];
   return F?[["shift:This is Shiftwave:10"],["dopa:Standard session:10"],calmPair(25).concat(SHORT)]:c.eve?[["vielight:Alpha:20","shift:Bedtime:7"],["chaise:Relaxation 25:25","serene:Relaxation 25:25"].concat(SHORT),V("Sleep",10)]:[["shift:Bedtime:7"],CP(39,41)];
  }
  if(g==="sharp"){
   if(t===15)return F?[DOPAF]:[DOPAF,V("Focus",5)];
-  if(t===30)return F?(c.eve?[DOPAF,["vital:Focus:5"]]:[[P.nF+"@d"].concat(DOPAF),DIV(10)]):scat?[DOPAF,["vital:Focus:15"]]:[OPEN].concat(flat&&!c.eve?[DIV(15)]:[DIV(10),["vital:Focus:5"]]);
-  if(t===45)return F?[DOPAF,DIV(15)]:[["sych:Boost:20+chaise:Relaxation 25:25@mq"].concat(OPEN),DIV(10),(flat&&!c.eve?["vital:Focus:15"]:[]).concat(["vital:Focus:10","vital:Focus:5"])];
-  return F?[["shift:This is Shiftwave:10"],DOPAF,DIV(15)]:c.pm?[["shift:NeuroBoost:9"],DOPAF,DIV(10),["vital:Focus:15"]]:[["vielight:Gamma:20@mq","shift:NeuroBoost:9"],["dopa:Standard session:10"],DIV(10),["vital:Focus:10"]];
+  if(t===30)return F?(c.dusk?[["dopa:Standard session:10"].concat(DOPAF),["vital:Focus:5"]]:[[P.nF].concat(DOPAF),DIV(10)]):scat?[DOPAF,["vital:Focus:15"]]:[OPEN].concat(flat&&!c.dusk?[DIV(15)]:[DIV(10),["vital:Focus:5"]]);
+  /* Sychedelic: 10 minutes to settle, 20 of current, sitting up with something to work on */
+  if(t===45)return F?[DOPAF,DIV(15)]:[["sych:Boost:30@mq"].concat(c.pm&&!flat?AX:[],OPEN),DIV(10),(flat&&!c.dusk?["vital:Focus:15"]:[]).concat(["vital:Focus:10","vital:Focus:5"])];
+  return F?[["shift:This is Shiftwave:10"],DOPAF,DIV(15)]:c.eve?[DOPAF,DIV(15),["vital:Focus:15"]]:c.pm?[["shift:NeuroBoost:9"],AX.concat(DOPAF),DIV(10),["vital:Focus:15"]]:[["vielight:Gamma:20@mq","shift:NeuroBoost:9"],["dopa:Standard session:10"],DIV(10),["vital:Focus:10"]];
  }
+ /* Energy: ends on something that lifts. Shiftwave's NeuroBoost does the lifting. No Dopamine Chair and no resting finish here. */
  if(g==="energised"){
-  var A=[P.nG+"+serene:Activation 12:12@dq",P.nB+"+dopa:Standard session:10@d","dopa:Standard session:10","shift:NeuroBoost:9@r","shift:Quick Reset:4","cera:Energy:10@d",P.nG+"@dr",P.nB+"@d","vital:Optimize:10"];
-  var Af=[P.nB+"+dopa:Standard session:10@d","dopa:Standard session:10","shift:Quick Reset:4","cera:Energy:10@d",P.nB+"@d","vital:Optimize:10"];
-  if(t===15)return F?[Af]:[A,V("Optimize",5)];
-  if(t===30)return F?(c.eve?[Af,["vital:Optimize:5"]]:[[P.nB+"@d"].concat(Af),DIV(10)]):[A,DIV(10),["shift:Quick Reset:4"]];
-  if(t===45)return F?[Af,DIV(15)]:[["cera:Energy:10@d"],["serene:Activation 12:12@dq","dopa:Standard session:10"].concat(A),DIV(10),["shift:Quick Reset:4"]];
-  return F?[["cera:Energy:10@d"],["shift:This is Shiftwave:10"],Af,DIV(10)]:[["cera:Energy:10@d"],["serene:Activation 12:12@dq","dopa:Standard session:10"].concat(A),DIV(c.now==="revved"?10:15),["shift:NeuroBoost:9"]];
- }
+  var NB=["shift:NeuroBoost:9"],IN=["shift:This is Shiftwave, then NeuroBoost:19"],CE=["cera:Energy:10@d"],LB=[P.nB],low=c.now==="tired"||c.now==="flat";
+  var ACT=[P.nG+"+serene:Activation 12:12@d",P.nG+"+chaise:Activation 12:12@d","serene:Activation 12:12@d","chaise:Activation 12:12@d"],SUB=CE.concat([P.nG,"axion:Coach-set program:10@d","vital:Focus:10"]);
+  if(F){
+   if(t===15)return c.dusk?[["shift:This is Shiftwave:10"].concat(CE,["vital:Focus:10"])]:[LB,["shift:This is Shiftwave:10"]];
+   if(t===30)return c.dusk?[["vital:Focus:5"],IN]:[LB,IN];
+   if(t===45)return c.eve?[DIV(15),["vital:Focus:5"],IN]:[CE,DIV(10),IN];
+   return c.eve?[DIV(15),["vital:Focus:15"],IN]:[CE,DIV(15),IN]}
+  /* revved up guests are settled first, then lifted */
+  if(c.now==="revved"){
+   if(t===15)return [["vital:Relax:5"],["shift:Quick Reset:4"]];
+   if(t===30)return [calmPair(10),V("Focus",5),NB];
+   return [calmPair(10),V("Focus",t===45?10:15),DIV(t===45?10:15),NB]}
+  if(t===15)return c.eve?[NB.concat(["vital:Focus:10"])]:low||c.dusk?[ACT.concat(NB,SUB)]:[LB,NB.concat(["vital:Focus:10"])];
+  if(t===30)return c.eve?[DIV(10),["vital:Focus:5"],NB]:[ACT.concat(SUB),V("Focus",5),NB];
+  if(t===45)return c.eve?[DIV(15),["vital:Focus:10"],NB]:[CE,ACT.slice(2).concat(DIV(10)),V("Focus",5),NB];
+  return c.eve?[DIV(15),["vital:Focus:20"],NB]:[CE,ACT.slice(2),DIV(15),NB]}
  /* recovered */
- var R=function(m,p,a){return [a+"+chaise:"+p+":"+m+"@d",a+"+serene:"+p+":"+m+"@d",P.nP+"+chaise:"+p+":"+m,P.nP+"+serene:"+p+":"+m,"chaise:"+p+":"+m,"serene:"+p+":"+m]};
- var W=[P.ax+"+woojer:Recovery:15@d",P.nP+"+woojer:Recovery:15","woojer:Recovery:15"];
+ var R=function(m,p,a){return [P.nG+"+chaise:"+p+":"+m,P.nG+"+serene:"+p+":"+m,a+"+chaise:"+p+":"+m+"@d",a+"+serene:"+p+":"+m+"@d",P.nP+"+chaise:"+p+":"+m,P.nP+"+serene:"+p+":"+m,"chaise:"+p+":"+m,"serene:"+p+":"+m]};
+ var W=[P.nG+"+woojer:Recovery:15",P.ax+"+woojer:Recovery:15@d",P.nP+"+woojer:Recovery:15","woojer:Recovery:15"];
  if(t===15)return [W.concat(R(10,"Relaxation 10",P.ax),SHORT)];
- if(t===30)return F?[R(25,"Relaxation 25",P.ax).concat(W,SHORT)]:[R(22,"Recovery 22",P.ax2).concat(W,SHORT),V("Relax",5)];
- if(t===45)return F?[["shift:This is Shiftwave:10"],R(25,"Relaxation 25",P.ax).concat(W,SHORT)]:[["shift:Rapid Relief:10"],R(22,"Recovery 22",P.ax2).concat(W,SHORT),V("Relax",10)];
- return F?[["shift:This is Shiftwave:10"],["dopa:Standard session:10"],R(25,"Relaxation 25",P.ax).concat(W,SHORT)]:[["shift:Core Recovery:30"],R(22,"Recovery 22",P.ax2).concat(W,SHORT)];
+ if(t===30)return F?[R(25,"Relaxation 25",P.ax).concat(W,SHORT)]:[R(22,"Recovery 22",P.ax2).concat(R(20,"Relaxation 20",P.ax2),W,SHORT),V("Relax",5)];
+ if(t===45)return F?[["shift:This is Shiftwave:10"],R(25,"Relaxation 25",P.ax).concat(W,SHORT)]:[["shift:Rapid Relief:10"],R(22,"Recovery 22",P.ax2).concat(R(20,"Relaxation 20",P.ax2),W,SHORT),V("Relax",10)];
+ return F?[["shift:This is Shiftwave:10"],["woojer:Recovery:15"],R(25,"Relaxation 25",P.ax).concat(W,SHORT)]:c.eve?[["shift:Rapid Relief:10"],R(41,"Recovery 41",P.ax2).concat(R(39,"Relaxation 39",P.ax2),W,SHORT)]:[["shift:Core Recovery:30"],R(22,"Recovery 22",P.ax2).concat(R(20,"Relaxation 20",P.ax2),W,SHORT)];
 }
 /* Used only when health answers leave gaps. */
 var FILL={calm:["vital:Meditate:20","vital:Meditate:10","cera:Meditate:10",P.nP,"dopa:Standard session:10"],
  sleepy:["vital:Sleep:20","vital:Sleep:10","cera:Meditate:10",P.nP],
- sharp:["vital:Focus:20","vital:Focus:10","cera:Focus:10@d",P.nF+"@d","dopa:Standard session:10"],
- energised:["vital:Optimize:20","vital:Optimize:10","cera:Energy:10@d",P.nB+"@d"],
- recovered:["vital:Relax:20","vital:Relax:10","cera:Balance:10@d",P.nP]};
+ sharp:["vital:Focus:20","vital:Focus:10","cera:Focus:10@d",P.nF,"dopa:Standard session:10"],
+ energised:["cera:Energy:10@d","vital:Focus:20","vital:Focus:10",P.nB],
+ recovered:["vital:Relax:20","vital:Relax:10","cera:Balance:10",P.nP]};
 var GAP=2;
 function parse(o){var a=o.split("@"),it=a[0].split("+").map(function(s){var p=s.split(":");return {k:p[0],p:p[1],m:+p[2]}});return {it:it,c:a[1]||"",m:Math.max.apply(0,it.map(function(i){return i.m}))}}
 /* c: {age,sex,now,want,time,first,flags[],hour} */
 function plan(c){
  var a=build1(c);
  /* if safety answers took the openers away, use the longer single session instead */
- if((c.now==="revved"||c.now==="scattered")&&a.steps.length&&a.busy<c.time*.62){var n=c.now;c.now="steady";var b=build1(c);c.now=n;if(b.busy>a.busy)a=b}
+ if(c.want!=="energised"&&(c.now==="revved"||c.now==="scattered")&&a.steps.length&&a.busy<c.time*.62){var n=c.now;c.now="steady";var b=build1(c);c.now=n;if(b.busy>a.busy)a=b}
  return a}
 function build1(c){
  var out={},why=[],all=false,lim=false;
  c.eve=c.hour>=18||c.hour<5;c.pm=c.hour>=14||c.hour<5;
+ /* Neuronic: only Peace once the sun is down */
+ c.dusk=c.eve||c.hour>=(c.sun||18);
  HEALTH.forEach(function(h){if(c.flags.indexOf(h.id)<0)return;if(h.lim)lim=true;var x=h.all?Object.keys(TECH):h.x;if(h.all)all=true;x.forEach(function(k){(out[k]=out[k]||[]).push(h.id)});why.push({w:h.w,x:x,all:!!h.all})});
  var used={},steps=[],t=0,lightUsed=false,sychUsed=false,heads=0;
  function ok(o){
@@ -261,7 +282,8 @@ function build1(c){
    if(k.light){if(L||sychUsed)return false;L=true}
    if(i.k==="sych"&&(L||c.first||c.flags.length||c.now==="revved"))return false;
    if(i.k==="vielight"&&c.first)return false;
-   if((i.k==="serene"||i.k==="chaise")){if(used.serene||used.chaise)return false;if(/Activation|Recovery/.test(i.p)&&(lim||c.first||c.now==="revved"&&/Act/.test(i.p)))return false}
+   if((i.k==="serene"||i.k==="chaise")){if(used.serene||used.chaise)return false;if((/Activation|Recovery/.test(i.p)&&(lim||c.first||c.now==="revved")||/Nap/.test(i.p)&&lim))return false}
+   if(i.k==="neuronic"&&i.p!=="Peace"&&c.dusk)return false;
    return true})}
  function add(o,same,front){var g=steps.length&&!same?GAP:0;if(t+g+o.m>c.time)return false;t+=g+o.m;
   o.it.forEach(function(i){used[i.k]=1;if(TECH[i.k].head)heads++;if(TECH[i.k].light)lightUsed=true;if(i.k==="sych")sychUsed=true});
@@ -273,7 +295,8 @@ function build1(c){
  slots(c.want,c.time,c).forEach(function(s){var same=s[0]==="~";if(same)s=s.slice(1);same=same&&steps.length>0;
   for(var i=0;i<s.length;i++){var o=parse(s[i]);if(ok(o)&&add(o,same))return}});
  /* Retain: finish on the chaise (or the Serene) whenever it's allowed, unused and fits. After Vital Neuro the guest is already in the chair. */
- var keep=null;if(steps.length)["chaise:Relaxation 10:10","serene:Relaxation 10:10"].some(function(s){var o=parse(s),z=steps[steps.length-1],same=z.it.length===1&&z.it[0].k==="vital"&&!z.same;
+ /* Focus in the daytime finishes on Power Nap, which Neurosonic says relaxes the muscles while alertness rises. Nothing restful straight after Sychedelic. */
+ var keep=null,NAP=c.want==="sharp"&&!c.eve?["chaise:Power Nap:10","serene:Power Nap:10"]:[];if(steps.length&&c.want!=="energised"&&!sychUsed)NAP.concat(["chaise:Relaxation 10:10","serene:Relaxation 10:10"]).some(function(s){var o=parse(s),z=steps[steps.length-1],same=z.it.length===1&&z.it[0].k==="vital"&&!z.same;
   if(!ok(o)||t+(same?0:GAP)+o.m>c.time)return false;t+=(same?0:GAP)+o.m;used[o.it[0].k]=1;o.same=same;if(same)z.seat=true;steps.push(o);keep=o;return true});
  if(t<c.time*.62)FILL[c.want].forEach(function(s){if(steps.length>3)return;var o=parse(s);if(ok(o))add(o,false,TECH[o.it[0].k].light)});
  if(steps.length===1&&steps[0].it.length===1&&steps[0].it[0].k==="vital"&&c.time>=30){var vm=c.time>=45?30:20;t+=vm-steps[0].m;steps[0].m=steps[0].it[0].m=vm}
@@ -379,7 +402,7 @@ var enter={
 };
 var ready={w:function(){return 1},y:function(){return (A.dob?.55:0)+(A.sex?.45:0)},f:function(){return A.now&&A.time&&A.want?1:A.now?1:0},v:function(){return A.first===undefined?0:1},h:function(){return 1}};
 function next(){if(busy||!$("go").classList.contains("on"))return;var i=order.indexOf(cur.id);
- if(cur.id==="h"){A.flags.length?prompt():build();return}
+ if(cur.id==="h"){var pq=plan(ctx());pq.coach||pq.removed.length?prompt():build();return}
  if(cur.id==="y"&&A.age<18){coach("Let’s get a coach","Guests under 18 check in with one of our team. Someone will be right with you.");return}
  show(order[i+1])}
 $("go").addEventListener("click",next);
@@ -437,7 +460,9 @@ function visit(){$("vo").classList.toggle("has",A.first!==undefined);$("vo").que
 /* health */
 function health(){$("hl").innerHTML=HEALTH.filter(function(h){return h.id!=="preg"||A.sex!=="m"}).map(function(h){return '<button data-h="'+h.id+'" aria-pressed="'+(A.flags.indexOf(h.id)>=0)+'">'+h.t+'</button>'}).join("");if(A.sex==="m")A.flags=A.flags.filter(function(f){return f!=="preg"});live()}
 $("hl").addEventListener("click",function(e){var b=e.target.closest("[data-h]");if(!b)return;var i=A.flags.indexOf(b.dataset.h);i<0?A.flags.push(b.dataset.h):A.flags.splice(i,1);b.setAttribute("aria-pressed",i<0);K.beat=.8;live()});
-function ctx(){return {age:A.age,sex:A.sex,now:A.now,want:A.want,time:A.time,first:A.first,flags:A.flags,hour:now().getHours()}}
+function ctx(){return {age:A.age,sex:A.sex,now:A.now,want:A.want,time:A.time,first:A.first,flags:A.flags,hour:now().getHours()+now().getMinutes()/60,sun:sunset(now())}}
+/* Sunset in Vancouver, as a clock hour */
+function sunset(d){var R=Math.PI/180,n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),B=2*Math.PI*(n-81)/364,q=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dc=23.44*R*Math.sin(2*Math.PI*(284+n)/365),la=49.28*R,H=Math.acos((Math.sin(-.833*R)-Math.sin(la)*Math.sin(dc))/(Math.cos(la)*Math.cos(dc)))/R/15;return 12+123.12/15-q/60+H-d.getTimezoneOffset()/60}
 function names(k){return k.map(function(i){return TECH[i].n.replace(/ /g,"\u00a0")}).join(", ")}
 function live(){var p=plan(ctx()),l=$("live"),n=p.removed.length;l.classList.toggle("on",n>0);if(n)l.textContent=p.coach?"We’ll have a coach look after this one with you.":n===1?names(p.removed)+" comes out of your plan.":n+" of our 12 technologies come out of your plan."}
 function prompt(){var p=plan(ctx());if(p.coach){coach(A.flags.indexOf("conc")>=0||A.flags.indexOf("now")>=0?"Let’s talk first":"Let’s do this together","With what you’ve told us, a coach should look at this with you before you use anything. Take a seat and someone will be right over.");return}
@@ -449,13 +474,13 @@ function coach(t,p){$("ct").textContent=t;$("cp").textContent=p;show("c");setTim
 
 /* ================= THE PLAN ================= */
 function why(i,g){var p=i.p;switch(i.k){
- case "neuronic":return p==="Peace"?"Soft near-infrared light to ease you in":p==="Focus"?"Near-infrared light, pulsed for focus":p==="Glow"?"The helmet’s fullest light to get you going":"A short burst of near-infrared light to lift you";
- case "axion":return "Red and near-infrared light while you rest";case "vielight":return p==="Alpha"?"Slow-pulsed light for winding down":"Fast-pulsed light for focus";case "cera":return "Light for your head and gut together";
+ case "neuronic":return p==="Peace"?"Soft near-infrared light to ease you in":p==="Focus"?"Near-infrared light, pulsed for focus":p==="Glow"?"The helmet’s fullest light, for when you’re run down":"A short burst of near-infrared light to lift you";
+ case "axion":return g==="recovered"?"Red and near-infrared light while you rest":"Red and near-infrared light, on a program your coach sets";case "vielight":return p==="Alpha"?"Slow-pulsed light for winding down":"Fast-pulsed light for focus";case "cera":return "Light for your head and gut together";
  case "vital":return g==="sharp"||g==="energised"?"Music that follows your brainwaves and rewards focus":"Music that follows your brainwaves as they settle";
- case "sych":return "A low current at the forehead to prime you for focus";case "dividat":return "Quick stepping games that get your brain and feet working together";
- case "shift":return /Quick|Neuro/.test(p)?"Brisk waves of pressure to wake your body up":/Recovery|Rapid/.test(p)?"Deep waves of pressure for tired muscles":/Welcome|This is/.test(p)?"A gentle introduction to waves of pressure and guided breathing":"Waves of pressure that slow your breathing down";
- case "dopa":return "A gentle vibration up the spine while you sit still";case "woojer":return "Sound you can feel through your whole body";
- default:return /Act/.test(p)?"Livelier vibration to bring your energy up":/Rec/.test(p)?"Low vibration for muscles that have worked hard":"Low, slow vibration that helps your body let go"}}
+ case "sych":return "A low current at the forehead for 20 minutes while you work on something. Your coach will check your medication and family history first";case "dividat":return /Rocket/.test(p)?"Stepping games that get your heart rate up":"Quick stepping games that get your brain and feet working together";
+ case "shift":return /then/.test(p)?"A gentle introduction. Your coach checks in, then a livelier session to lift your energy":/Neuro/.test(p)?"A livelier session to lift your energy and focus":/Quick/.test(p)?"A 4 minute reset":/Recovery|Rapid/.test(p)?"Waves of pressure to help you reset after a hard day or a hard workout":/Welcome|This is/.test(p)?"A gentle introduction to waves of pressure and guided breathing":"Waves of pressure that slow your breathing down";
+ case "dopa":return "A gentle vibration up the spine while you sit still";case "woojer":return "Sound you can feel through your whole body. Tell your coach if you take blood pressure medication";
+ default:return /Act/.test(p)?"Livelier vibration to bring your energy up":/Nap/.test(p)?"Low vibration that loosens you up and leaves you alert":/Rec/.test(p)?"Low vibration for muscles that have worked hard":"Low, slow vibration that helps your body let go"}}
 function step(s,i,nx){
  var a=s.it.slice().sort(function(p,q){return (TECH[p.k].head?1:0)-(TECH[q.k].head?1:0)}),st=s.it.map(function(q){return TECH[q.k].stage}).filter(function(v,j,z){return z.indexOf(v)===j}).join(" and ").replace(/ and (\w)/,function(_,c){return " and "+c.toLowerCase()});
  var hd=A.flags.indexOf("epi")>=0||A.flags.indexOf("mig")>=0,h=a.map(function(q,j){var pr=q.p+(q.m<s.m?", for "+q.m+" min":"")+(hd&&/serene|chaise/.test(q.k)?", head area off":"");return '<p class="nm">'+(j?"with ":"")+TECH[q.k].n+'</p><p class="pr">'+pr+'</p>'}).join("");
